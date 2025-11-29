@@ -1,0 +1,16 @@
+{
+  "phrase_rewrites": {
+    "end-to-end": "spell out the scope and boundaries",
+    "industry-leading": "replace with the specific metric, benchmark, or award name",
+    "innovative": "state the patent number, novel method, or measurable delta"
+  },
+  "proof_evidence_menu": [
+    "customer quote with measurable result",
+    "before/after KPI",
+    "third-party audit or certification",
+    "benchmark vs status quo",
+    "time-to-value measurement",
+    "SLA excerpt",
+    "architecture diagram with constraint overcome"
+  ]
+}

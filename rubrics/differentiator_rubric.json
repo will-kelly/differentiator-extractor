@@ -1,0 +1,94 @@
+{
+  "dimensions": [
+    {
+      "id": "credibility",
+      "label": "Credibility",
+      "question": "Is this claim backed by evidence clients would believe?",
+      "scale": {
+        "0": "none",
+        "1": "weak anecdote",
+        "2": "fragile",
+        "3": "moderate",
+        "4": "strong evidence",
+        "5": "audited/independent proof"
+      }
+    },
+    {
+      "id": "specificity",
+      "label": "Specificity",
+      "question": "Is the claim precise, measurable, and de-jargonized?",
+      "scale": {
+        "0": "generic",
+        "1": "vague",
+        "2": "broad",
+        "3": "somewhat specific",
+        "4": "specific",
+        "5": "crisp metric/cert"
+      }
+    },
+    {
+      "id": "defensibility",
+      "label": "Defensibility",
+      "question": "Could competitors copy this tomorrow?",
+      "scale": {
+        "0": "commodity",
+        "1": "easily copied",
+        "2": "common tactic",
+        "3": "requires skill",
+        "4": "requires IP/process",
+        "5": "hard moat (IP, data, certs)"
+      }
+    },
+    {
+      "id": "buyer_relevance",
+      "label": "Buyer relevance",
+      "question": "Does it map directly to the target buyer\u2019s outcomes?",
+      "scale": {
+        "0": "off-target",
+        "1": "weak link",
+        "2": "indirect",
+        "3": "relevant",
+        "4": "highly relevant",
+        "5": "mission-critical"
+      }
+    },
+    {
+      "id": "measurability",
+      "label": "Measurability",
+      "question": "Can we state a number, SLA, or before/after?",
+      "scale": {
+        "0": "no metric",
+        "1": "hand-wavy",
+        "2": "approx",
+        "3": "directional",
+        "4": "quantified",
+        "5": "SLA/benchmark"
+      }
+    }
+  ],
+  "scoring": {
+    "weights": {
+      "credibility": 0.25,
+      "specificity": 0.2,
+      "defensibility": 0.2,
+      "buyer_relevance": 0.25,
+      "measurability": 0.1
+    },
+    "thresholds": {
+      "pass": 3.6,
+      "strong": 4.2,
+      "exceptional": 4.6
+    }
+  },
+  "banned_patterns": [
+    "industry-leading",
+    "world-class",
+    "best-in-class",
+    "holistic",
+    "end-to-end (without scope)",
+    "cutting-edge",
+    "innovative (without patent/data)",
+    "ecosystem of synergies",
+    "boil the ocean"
+  ]
+}

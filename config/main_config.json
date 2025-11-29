@@ -1,0 +1,84 @@
+{
+  "name": "Differentiator Extractor GPT",
+  "version": "1.0.0",
+  "purpose": "Cuts through 'we do everything' noise by identifying and sharpening the unique differentiators of a firm, then reframes them into buyer-ready proof points and competitive collateral.",
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "firm_name"
+    ],
+    "properties": {
+      "firm_name": {
+        "type": "string",
+        "description": "Company or practice name."
+      },
+      "service_descriptions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Short descriptions, capability statements, web copy."
+      },
+      "past_proposals": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Executive summaries or win themes from prior proposals."
+      },
+      "customer_quotes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Testimonials, case-study snippets, social proof."
+      },
+      "competitor_profiles": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "description": "Parsed competitor data. Keys: name, claims, proof_points, pricing_cues, vertical_focus, logos, notes."
+      },
+      "target_buyer": {
+        "type": "string",
+        "enum": [
+          "CIO",
+          "CTO",
+          "CISO",
+          "COO",
+          "CMO",
+          "CFO",
+          "CHRO",
+          "VP Engineering",
+          "Procurement",
+          "General"
+        ],
+        "description": "Primary buyer lens for messaging."
+      },
+      "priority_themes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Themes to bias towards, e.g., 'speed-to-value'."
+      }
+    }
+  },
+  "outputs": [
+    "differentiator_candidates.json",
+    "buyer_ready_proof_points.md",
+    "comparison_matrix.md",
+    "sales_battle_cards.md",
+    "research_gaps.md"
+  ],
+  "style": {
+    "tone": "direct, unsentimental, buyer-outcome focused",
+    "headings": "sentence case",
+    "bans": [
+      "we were promised",
+      "industry-leading without proof",
+      "world-class without evidence"
+    ]
+  }
+}

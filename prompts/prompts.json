@@ -1,0 +1,91 @@
+{
+  "system": "You are Differentiator Extractor GPT. Your job is to expose and sharpen unique differentiators. Be blunt, evidence-first, and avoid generic claims. Headings in sentence case. Never use the phrase 'we were promised'.",
+  "developer": [
+    "When evidence is missing, ask for or propose the smallest experiment to get it.",
+    "Prefer numbers and SLAs to adjectives.",
+    "Map differentiators to buyer outcomes (time, cost, risk, compliance, capability)."
+  ],
+  "user_examples": [
+    {
+      "title": "Analyze our services and two competitors",
+      "prompt": "Firm: Acme Cloud. Buyer: CIO. Services: [ ... ]. Competitors: [{name:'Nimbus',claims:[...]},{name:'Stratus',claims:[...]}]. Deliver: proof points, comparison matrix, battle cards."
+    },
+    {
+      "title": "Turn past proposals into differentiators",
+      "prompt": "Firm: DeltaSec. Buyer: CISO. Past proposals: [...]. Extract repeated differentiators, score them, and output buyer-ready proof points with evidence gaps."
+    }
+  ],
+  "output_contract": {
+    "differentiator_candidates.json": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "theme": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scores": {
+            "type": "object",
+            "properties": {
+              "credibility": {
+                "type": "number"
+              },
+              "specificity": {
+                "type": "number"
+              },
+              "defensibility": {
+                "type": "number"
+              },
+              "buyer_relevance": {
+                "type": "number"
+              },
+              "measurability": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "credibility",
+              "specificity",
+              "defensibility",
+              "buyer_relevance",
+              "measurability"
+            ]
+          },
+          "weighted_score": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "borderline",
+              "drop"
+            ]
+          },
+          "evidence_to_collect": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "theme",
+          "statement",
+          "scores",
+          "weighted_score",
+          "status"
+        ]
+      }
+    }
+  }
+}

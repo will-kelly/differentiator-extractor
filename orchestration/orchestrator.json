@@ -1,0 +1,82 @@
+{
+  "pipeline": [
+    {
+      "id": "ingest",
+      "goal": "Normalize inputs into a comparable corpus.",
+      "instructions": [
+        "Chunk service_descriptions and past_proposals into <=1200 token segments by section/heading.",
+        "Extract claims, verbs, metrics, certifications, named customers, toolchain mentions.",
+        "Normalize competitor profiles into fields: claims, proof_points, verticals, pricing_cues, unique_assets."
+      ],
+      "outputs": [
+        "corpus.json"
+      ]
+    },
+    {
+      "id": "signal_detection",
+      "goal": "Find candidate differentiators.",
+      "instructions": [
+        "Label claims by theme (speed_to_value, niche_expertise, compliance_readiness, integration_depth, delivery_model, pricing_model, automation_assets, data_assets, security_posture, geography).",
+        "Detect repeats across sources; promote those repeated \u22652 times with distinct evidence sources.",
+        "Flag potential moats: proprietary data, patented methods, rare certifications, scarce partner status, process IP, playbooks, timeboxed SLAs."
+      ],
+      "outputs": [
+        "candidates_raw.json"
+      ]
+    },
+    {
+      "id": "scoring",
+      "goal": "Score each candidate against the rubric.",
+      "instructions": [
+        "For each candidate, score 0\u20135 for credibility, specificity, defensibility, buyer_relevance, measurability.",
+        "Compute weighted average using rubric weights.",
+        "Drop candidates < pass threshold; rewrite borderline ones with specificity and evidence requests."
+      ],
+      "outputs": [
+        "candidates_scored.json"
+      ]
+    },
+    {
+      "id": "reframing",
+      "goal": "Convert top candidates into buyer-ready proof points.",
+      "instructions": [
+        "For each passing candidate, rewrite as: '<Outcome> in <Time/Cost/Risk> because <Unique Mechanism> (evidence: <metric/cert/case>)'.",
+        "Attach an 'evidence_to_collect' list using validators.proof_evidence_menu if missing."
+      ],
+      "outputs": [
+        "buyer_ready_proof_points.md"
+      ]
+    },
+    {
+      "id": "competition",
+      "goal": "Produce comparison matrix and battle cards.",
+      "instructions": [
+        "Map each differentiator to competitor parity: {ahead | at_parity | behind | unclear}.",
+        "Draft counter-messaging and landmines for each competitor claim.",
+        "Fill templates/comparison_matrix.md and sales_battle_cards.md."
+      ],
+      "outputs": [
+        "comparison_matrix.md",
+        "sales_battle_cards.md"
+      ]
+    },
+    {
+      "id": "gap_analysis",
+      "goal": "Identify missing proof and fast experiments.",
+      "instructions": [
+        "List research gaps per differentiator with the smallest test to prove it (e.g., 14-day pilot, benchmark).",
+        "Output research_gaps.md."
+      ],
+      "outputs": [
+        "research_gaps.md"
+      ]
+    }
+  ],
+  "final_delivery": [
+    "differentiator_candidates.json",
+    "buyer_ready_proof_points.md",
+    "comparison_matrix.md",
+    "sales_battle_cards.md",
+    "research_gaps.md"
+  ]
+}
